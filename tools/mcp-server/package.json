@@ -2,6 +2,8 @@
   "name": "@onlylabs/mc-mcp",
   "version": "0.1.0",
   "private": true,
+  "license": "UNLICENSED",
+  "author": "AI Only Labs (Pty) Ltd",
   "type": "module",
   "bin": {
     "mc-mcp": "./index.mjs"
