@@ -126,7 +126,7 @@ Next.js App Router API (src/app/api/*)
    ├─ /api/metrics, /api/health    Prometheus metrics (prom-client) and health check
    └─ idempotency layer (src/lib/idempotency.ts): Idempotency-Key replay for 24 h
 tools/mcp-server/   MCP bridge (Claude Code → Mission Control memory + Browser Use)
-tools/entrypoint.js container entrypoint (migrations then server); tools/preflight.js deploy checks
+tools/entrypoint.js container entrypoint (runs tools/preflight.js checks, then npm start)
 observability/      Prometheus + Grafana with a provisioned dashboard
 deploy/             Nginx template
 prisma/             schema and migrations
