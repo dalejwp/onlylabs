@@ -1,0 +1,27 @@
+name: Smoke test (manual)
+
+# Runs test/smoke.js against a running Mission Control instance. Manual only.
+on:
+  workflow_dispatch:
+    inputs:
+      base_url:
+        description: "Base URL of the instance to check"
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Smoke tests
+        run: node test/smoke.js
+        env:
+          SMOKE_BASE_URL: ${{ inputs.base_url }}
+          SMOKE_AUTH_COOKIE: ${{ secrets.STAGING_SESSION_COOKIE }}
